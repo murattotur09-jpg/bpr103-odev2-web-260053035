@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anteiku – Kafe Sipariş Sistemi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="ust-cubuk">
+    <div class="kapsayici ust-icerik">
+      <h1 class="marka">Anteiku</h1>
+      <nav class="sekme-cubugu" aria-label="Uygulama sekmeleri">
+        <button type="button" id="sekme-musteri-btn" class="sekme-btn secili">Müşteri</button>
+        <button type="button" id="sekme-yonetim-btn" class="sekme-btn">Yönetim</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="kapsayici ana-icerik">
+    <!-- MÜŞTERİ SEKMESİ -->
+    <section id="bolum-musteri" class="sekme-bolum">
+      <div class="filtre-karti">
+        <div id="musteri-kategoriler" class="buton-grubu">
+          <button type="button" class="filtre-btn secili" data-kategori="">Tümü</button>
+          <button type="button" class="filtre-btn" data-kategori="kahve">Kahve</button>
+          <button type="button" class="filtre-btn" data-kategori="soguk-icecek">Soğuk İçecek</button>
+          <button type="button" class="filtre-btn" data-kategori="tatli">Tatlı</button>
+          <button type="button" class="filtre-btn" data-kategori="atistirmalik">Atıştırmalık</button>
+        </div>
+
+        <form id="musteri-arama-form" class="arama-satir">
+          <label for="musteri-arama-input" class="gizli-etiket">Ürün ara</label>
+          <input type="search" id="musteri-arama-input" placeholder="Ürün adı veya açıklama ara...">
+          <button type="submit" id="musteri-ara-btn" class="btn btn-birincil">Ara</button>
+        </form>
+
+        <div class="filtre-alt">
+          <label class="onay-etiket">
+            <input type="checkbox" id="filtre-vejetaryen">
+            Yalnızca vejetaryen
+          </label>
+          <label class="onay-etiket">
+            <input type="checkbox" id="filtre-stokta">
+            Yalnızca stokta olanlar
+          </label>
+          <div class="sirala-grup">
+            <button type="button" id="sirala-artan-btn" class="filtre-btn">Fiyat ↑</button>
+            <button type="button" id="sirala-azalan-btn" class="filtre-btn">Fiyat ↓</button>
+          </div>
+        </div>
+
+        <p id="doviz-bilgi" class="kucuk-bilgi"></p>
+        <p id="istek-yolu" class="kucuk-bilgi kod-yazi"></p>
+      </div>
+
+      <div class="musteri-duzen">
+        <section aria-label="Menü listesi">
+          <h2>Menü</h2>
+          <p id="musteri-durum-mesaj" class="durum-mesaj"></p>
+          <div id="musteri-urun-listesi" class="urun-izgara"></div>
+        </section>
+
+        <aside class="yan-sutun">
+          <section class="panel-karti">
+            <h2>Sepetim</h2>
+            <div id="sepet-listesi"></div>
+            <p id="sepet-toplam-bilgi" class="sepet-ozet">Bilgi amaçlı toplam: 0 TL</p>
+            <p class="kucuk-bilgi">Kesin tutar sipariş onayında gösterilir.</p>
+
+            <form id="siparis-gonder-form" class="dikey-form">
+              <div class="form-grup">
+                <label for="siparis-masa-no">Masa Numarası (1–30)</label>
+                <input type="number" id="siparis-masa-no" min="1" max="30" required placeholder="Örn. 5">
+              </div>
+              <button type="submit" id="siparis-gonder-btn" class="btn btn-birincil tam-genislik">Siparişi gönder</button>
+            </form>
+
+            <ul id="siparis-hata-listesi" class="hata-listesi"></ul>
+            <div id="siparis-onay-kutusu" class="onay-kutusu gizli"></div>
+          </section>
+
+          <section class="panel-karti">
+            <h2>Siparişimi takip et</h2>
+            <form id="takip-form" class="takip-satir">
+              <label for="takip-siparis-id" class="gizli-etiket">Sipariş numarası</label>
+              <input type="number" id="takip-siparis-id" min="1" required placeholder="Sipariş no">
+              <button type="submit" id="takip-sorgula-btn" class="btn btn-ikincil">Sorgula</button>
+            </form>
+            <div id="takip-sonuc" class="takip-sonuc"></div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- YÖNETİM SEKMESİ -->
+    <section id="bolum-yonetim" class="sekme-bolum gizli">
+      <section class="bolum-blok">
+        <h2>İstatistikler</h2>
+        <p id="istatistik-durum" class="durum-mesaj"></p>
+        <div id="istatistik-kartlari" class="istatistik-izgara"></div>
+      </section>
+
+      <div class="yonetim-duzen">
+        <section class="panel-karti">
+          <h2 id="urun-form-baslik">Yeni Ürün Ekle</h2>
+          <ul id="urun-form-hatalar" class="hata-listesi"></ul>
+          <p id="urun-form-basari" class="basari-mesaj"></p>
+
+          <form id="urun-yonetim-form" class="dikey-form">
+            <div class="form-grup">
+              <label for="urun-ad">Ürün Adı</label>
+              <input type="text" id="urun-ad" required placeholder="Örn. Mocha">
+            </div>
+
+            <div class="form-grup">
+              <label for="urun-kategori">Kategori</label>
+              <select id="urun-kategori" required>
+                <option value="kahve">Kahve</option>
+                <option value="soguk-icecek">Soğuk İçecek</option>
+                <option value="tatli">Tatlı</option>
+                <option value="atistirmalik">Atıştırmalık</option>
+              </select>
+            </div>
+
+            <div class="form-grup">
+              <label for="urun-fiyat">Fiyat (TL)</label>
+              <input type="number" id="urun-fiyat" min="1" max="2000" required placeholder="1 - 2000">
+            </div>
+
+            <div class="form-grup">
+              <label for="urun-aciklama">Açıklama</label>
+              <textarea id="urun-aciklama" rows="2" maxlength="200" placeholder="Kısa ürün açıklaması"></textarea>
+            </div>
+
+            <label class="onay-etiket">
+              <input type="checkbox" id="urun-vejetaryen" checked>
+              Vejetaryen
+            </label>
+
+            <label class="onay-etiket">
+              <input type="checkbox" id="urun-stokta" checked>
+              Stokta var
+            </label>
+
+            <div class="buton-satir">
+              <button type="submit" id="urun-kaydet-btn" class="btn btn-birincil">Ekle</button>
+              <button type="button" id="urun-vazgec-btn" class="btn btn-ikincil gizli">Vazgeç</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel-karti">
+          <h2>Ürün Listesi</h2>
+          <p id="yonetim-urun-durum" class="durum-mesaj"></p>
+          <div id="yonetim-urun-listesi" class="yonetim-liste"></div>
+        </section>
+      </div>
+
+      <section class="panel-karti bolum-ust">
+        <div class="baslik-satir">
+          <h2>Sipariş Paneli</h2>
+          <button type="button" id="siparis-yenile-btn" class="btn btn-ikincil">Yenile</button>
+        </div>
+
+        <div id="siparis-durum-filtreler" class="buton-grubu">
+          <button type="button" class="filtre-btn secili" data-durum="">Tümü</button>
+          <button type="button" class="filtre-btn" data-durum="hazirlaniyor">Hazırlanıyor</button>
+          <button type="button" class="filtre-btn" data-durum="hazir">Hazır</button>
+          <button type="button" class="filtre-btn" data-durum="teslim-edildi">Teslim edildi</button>
+        </div>
+
+        <p id="yonetim-siparis-durum" class="durum-mesaj"></p>
+        <div id="yonetim-siparis-listesi" class="yonetim-liste"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="alt-bilgi">
+    <div class="kapsayici alt-icerik">
+      <p>Anteiku Kafe Sipariş Sistemi — Alanya Sahil</p>
+      <p class="kimlik-satiri">BPR103 Ödev 2 | Murat Totur | 260053035</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
